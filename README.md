@@ -15,17 +15,11 @@ An Arduino-based automated double-door controller driven by a non-blocking Finit
 
 #### Hardware & Pinout
 
-PinComponentModeNotes
-****D3****
-IR ReceiverINPUTDecodes NEC remote commands
-****D4****
-Motion Sensor (PIR)INPUTActive HIGH when motion is detected
-****D5****
-Courtesy Light / LEDOUTPUTActive HIGH (use appropriate current-limiting resistor or relay/MOSFET)
-****D6****
-Right Door ServoPWM/Servo180° = Closed, 135° = Half-Open, 90° = Open
-****D7****
-Left Door ServoPWM/Servo0° = Closed, 45° = Half-Open, 90° = Open
+* **Pin D3 — IR Receiver (INPUT):** Decodes NEC remote commands.
+* **Pin D4 — Motion Sensor / PIR (INPUT):** Active HIGH when motion is detected.
+* **Pin D5 — Courtesy Light / LED (OUTPUT):** Active HIGH (use an appropriate current-limiting resistor or relay/MOSFET).
+* **Pin D6 — Right Door Servo (Servo):** 180° = Closed, 135° = Half-Open, 90° = Open.
+* **Pin D7 — Left Door Servo (Servo):** 0° = Closed, 45° = Half-Open, 90° = Open.
 
 **Power Note:** When building on physical hardware, power the two servo motors from an external 5V–6V supply (with a shared GND to the Arduino) rather than the Arduino's onboard 5V regulator. 
 
@@ -33,19 +27,15 @@ Left Door ServoPWM/Servo0° = Closed, 45° = Half-Open, 90° = Open
 
 The controller listens for standard NEC IR command bytes (ignoring repeat frames when buttons are held down): 
 
-Command HexActionBehavior
-**0x10**
-**Open**Opens both doors to 90°
-**0x11**
-**Close**Closes both doors to 0° (can interrupt opening)
-**0x12**
-**Half-Open**Moves doors to 45° (HalfOpen from closed/opening; HalfClosed from open/closing)
+* **0x10 (Open):** Opens both doors to 90°.
+* **0x11 (Close):** Closes both doors to 0° (can interrupt opening).
+* **0x12 (Half-Open):** Moves doors to 45° (HalfOpen from closed/opening; HalfClosed from open/closing).
 
 #### Timing Parameters
 
-* **Motion Dwell Time:** 1000 ms (1.0 second) continuous motion required to auto-open.
-* **Servo Sweep Speed:** 1° every 20 ms (1.8 seconds for a full 90° swing).
-* **Courtesy Light Hold-Off:** 5000 ms (5.0 seconds) after motion stops.
+* **Motion Dwell Time:** 1000 ms (1.0 s) continuous motion required to auto-open.
+* **Servo Sweep Speed:** 1° every 20 ms (1.8 s for a full 90° swing).
+* **Courtesy Light Hold-Off:** 5000 ms (5.0 s) after motion stops.
 
 #### Dependencies
 
@@ -56,7 +46,7 @@ Install the following libraries via the **Arduino Library Manager**: 
 
 #### Setup & Usage
 
-1. Wire the components according to the **Hardware & Pinout** table above (or load the circuit in Tinkercad).
+1. Wire the components according to the **Hardware & Pinout** list above (or load the circuit in Tinkercad).
 2. Install the **IRremote** library in the Arduino IDE.
 3. Upload the .ino sketch to your Arduino board (Uno, Nano, or compatible).
 4. If your remote uses different command codes, update 0x10, 0x11, and 0x12 inside readRemote().
